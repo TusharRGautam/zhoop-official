@@ -144,7 +144,7 @@
         }
 
         .blog-read-time {
-            color: #666;
+            color: #94a3b8;
             font-size: 0.75rem;
         }
 
@@ -166,13 +166,72 @@
             color: var(--neon-cyan); 
             padding-left: 5px; 
         }
+
+        /* Filter Controls */
+        .blog-filter-pill {
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.12);
+            background: rgba(255,255,255,0.04);
+            color: #cbd5e1;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .blog-filter-pill:hover {
+            border-color: var(--neon-cyan);
+            color: white;
+        }
+        .blog-filter-pill.active {
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+            border-color: transparent;
+            color: #050505;
+            font-weight: 700;
+        }
+
+        /* Mobile Drawer */
+        .mob-drawer-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 60;
+            backdrop-filter: blur(4px);
+        }
+        .mob-drawer-overlay.open { display: block; }
+        .mob-drawer {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: min(300px, 85vw);
+            height: 100vh;
+            background: #0a0b10;
+            border-left: 1px solid rgba(255,255,255,0.1);
+            z-index: 70;
+            padding: 84px 24px 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: right 0.3s ease;
+        }
+        .mob-drawer.open { right: 0; }
+        .mob-drawer a {
+            color: #94a3b8;
+            text-decoration: none;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+        }
+        .mob-drawer a:hover { color: var(--neon-cyan); }
     </style>
     <link rel="icon" type="image/webp" href="logo__2_-removebg-preview.webp">
 </head>
 <body>
 
     <!-- Header / Navbar -->
-    <nav class="fixed top-0 left-0 w-full z-50 px-6 py-4 flex justify-between items-center bg-black border-b border-white/10">
+    <nav class="fixed top-0 left-0 w-full z-50 px-6 py-4 flex justify-between items-center bg-black/90 backdrop-blur-md border-b border-white/10">
         <a href="index.html">
             <img src="logo__2_-removebg-preview.webp" alt="Zhoop Logo" class="h-12 w-auto object-contain">
         </a>
@@ -180,29 +239,62 @@
             <a href="index.html#hero" class="hover:text-cyan-400 transition">Home</a>
             <a href="index.html#process" class="hover:text-cyan-400 transition">Services</a>
             <a href="index.html#clients" class="hover:text-cyan-400 transition">Clients</a>
-            <a href="games.html" class="hover:text-cyan-400 transition interactable">Games</a>
+            <a href="games.html" class="hover:text-cyan-400 transition">Games</a>
             <a href="social-media.html" class="hover:text-pink-400 transition font-semibold" style="color:#ff6594;">Social Media 🔥</a>
             <a href="index.html#work" class="hover:text-cyan-400 transition">Work</a>
-            <a href="seo-results.html" class="hover:text-cyan-400 transition font-bold text-cyan-400">SEO Results</a>
-            <a href="blog.html" class="text-cyan-400 transition">Blog</a>
+            <a href="seo-results.html" class="hover:text-cyan-400 transition">SEO Results</a>
+            <a href="blog.html" class="text-cyan-400 font-bold transition">Blog</a>
             <a href="index.html#contact" class="hover:text-cyan-400 transition">Contact</a>
         </div>
-        <a href="https://wa.me/918169151456" target="_blank" class="px-5 py-2 border border-cyan-400 text-cyan-400 rounded-full hover:bg-cyan-400 hover:text-black transition font-bold uppercase text-xs tracking-widest">
-            Let's Talk
-        </a>
+        <div class="flex items-center gap-3">
+            <a href="https://wa.me/918169151456" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-block px-5 py-2 border border-cyan-400 text-cyan-400 rounded-full hover:bg-cyan-400 hover:text-black transition font-bold uppercase text-xs tracking-widest">
+                Let's Talk
+            </a>
+            <button type="button" id="blogMobToggle" class="md:hidden p-2 text-white border border-white/15 rounded-lg" aria-label="Open navigation menu" aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
     </nav>
+
+    <div id="blogMobOverlay" class="mob-drawer-overlay"></div>
+    <div id="blogMobDrawer" class="mob-drawer" aria-label="Mobile navigation">
+        <a href="index.html#hero">Home</a>
+        <a href="index.html#process">Services</a>
+        <a href="index.html#clients">Clients</a>
+        <a href="games.html">Games</a>
+        <a href="social-media.html" style="color:#ff6594;">Social Media 🔥</a>
+        <a href="index.html#work">Work</a>
+        <a href="seo-results.html">SEO Results</a>
+        <a href="blog.html" style="color:#00f3ff;">Blog</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="https://wa.me/918169151456" target="_blank" rel="noopener noreferrer" style="color:#00f3ff;border:none;margin-top:12px;">Let's Talk on WhatsApp →</a>
+    </div>
 
     <!-- Main Content -->
     <main class="pt-32 pb-20 px-6 min-h-screen">
         <div class="container mx-auto max-w-6xl">
             <!-- Header -->
-            <div class="text-center mb-16">
+            <div class="text-center mb-12">
                 <h1 class="text-5xl md:text-6xl font-black mb-6">
                     Our <span class="gradient-text">Blog</span>
                 </h1>
                 <p class="text-gray-400 max-w-2xl mx-auto text-lg">
                     Insights, tips, and industry expertise from Zhoop - your trusted digital partner and the best web development company
                 </p>
+            </div>
+
+            <!-- Search & Category Filter Controls -->
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-10">
+                <div class="flex flex-wrap gap-2 justify-center" id="blogFilters">
+                    <button type="button" class="blog-filter-pill active" data-cat="all">All Articles</button>
+                    <button type="button" class="blog-filter-pill" data-cat="web">Web &amp; E-Commerce</button>
+                    <button type="button" class="blog-filter-pill" data-cat="growth">SEO &amp; Meta Ads</button>
+                    <button type="button" class="blog-filter-pill" data-cat="creative">Video &amp; Content</button>
+                </div>
+                <div class="relative w-full md:w-72">
+                    <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 text-xs"></i>
+                    <input type="search" id="blogSearchInput" placeholder="Search articles..." aria-label="Search blog articles" class="w-full bg-[#111] border border-white/15 rounded-full py-2.5 pl-10 pr-4 text-sm text-white outline-none focus:border-cyan-400">
+                </div>
             </div>
 
             <!-- Blog Grid -->
@@ -375,28 +467,96 @@
                     </div>
                 </article>
             </div>
+            <div id="blogEmptyState" class="hidden text-center py-12 text-gray-400 border border-dashed border-white/10 rounded-2xl mt-8">
+                No matching articles found. Try clearing your search or selecting <strong>All Articles</strong>.
+            </div>
         </div>
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-white/10 pt-8 pb-4 px-6">
+    <footer class="border-t border-white/10 pt-8 pb-6 px-6">
         <div class="container mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
             <div>
                 <img src="logo__2_-removebg-preview.webp" alt="Zhoop Logo" class="h-10 w-auto object-contain">
             </div>
             
-            <div class="flex gap-6 text-xs text-gray-400">
-                <a href="blog.html" class="footer-link transition">Blog</a>
-                <a href="#" class="footer-link transition">Instagram</a>
-                <a href="#" class="footer-link transition">LinkedIn</a>
-                <a href="#" class="footer-link transition">Twitter</a>
+            <div class="flex flex-wrap justify-center gap-6 text-xs text-gray-400">
+                <a href="index.html" class="footer-link transition">Home</a>
+                <a href="social-media.html" class="footer-link transition">Social Media</a>
+                <a href="seo-results.html" class="footer-link transition">SEO Results</a>
+                <a href="games.html" class="footer-link transition">Games</a>
+                <a href="https://wa.me/918169151456" target="_blank" rel="noopener noreferrer" class="footer-link transition">WhatsApp</a>
+                <a href="mailto:tushargautam@zhoop.in" class="footer-link transition">Email</a>
             </div>
             
-            <div class="text-gray-600 text-xs">
-                &copy; 2024 Zhoop Technologies. All Rights Reserved.
+            <div class="text-gray-400 text-xs">
+                &copy; 2026 Zhoop Technologies. All Rights Reserved.
             </div>
         </div>
     </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile menu
+            const mobToggle = document.getElementById('blogMobToggle');
+            const mobDrawer = document.getElementById('blogMobDrawer');
+            const mobOverlay = document.getElementById('blogMobOverlay');
+            function closeMob() {
+                mobDrawer.classList.remove('open');
+                mobOverlay.classList.remove('open');
+                mobToggle.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = '';
+            }
+            mobToggle.addEventListener('click', () => {
+                const isOpen = mobDrawer.classList.toggle('open');
+                mobOverlay.classList.toggle('open', isOpen);
+                mobToggle.setAttribute('aria-expanded', String(isOpen));
+                document.body.style.overflow = isOpen ? 'hidden' : '';
+            });
+            mobOverlay.addEventListener('click', closeMob);
+            mobDrawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMob));
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMob(); });
+
+            // Search & category filter
+            const filterBtns = document.querySelectorAll('.blog-filter-pill');
+            const searchInput = document.getElementById('blogSearchInput');
+            const cards = document.querySelectorAll('.blog-card');
+            const emptyState = document.getElementById('blogEmptyState');
+            let activeCat = 'all';
+
+            const catMap = {
+                web: ['web development', 'development', 'landing pages', 'e-commerce'],
+                growth: ['seo', 'digital marketing'],
+                creative: ['video production', 'content marketing']
+            };
+
+            function applyFilter() {
+                const q = searchInput.value.trim().toLowerCase();
+                let count = 0;
+                cards.forEach(card => {
+                    const cat = (card.querySelector('.blog-category')?.textContent || '').trim().toLowerCase();
+                    const title = (card.querySelector('.blog-title')?.textContent || '').toLowerCase();
+                    const excerpt = (card.querySelector('.blog-excerpt')?.textContent || '').toLowerCase();
+                    const matchCat = activeCat === 'all' || (catMap[activeCat] && catMap[activeCat].includes(cat));
+                    const matchQ = !q || title.includes(q) || excerpt.includes(q) || cat.includes(q);
+                    const show = matchCat && matchQ;
+                    card.style.display = show ? '' : 'none';
+                    if (show) count++;
+                });
+                emptyState.classList.toggle('hidden', count > 0);
+            }
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    activeCat = btn.getAttribute('data-cat') || 'all';
+                    applyFilter();
+                });
+            });
+            searchInput.addEventListener('input', applyFilter);
+        });
+    </script>
 
 </body>
 </html>

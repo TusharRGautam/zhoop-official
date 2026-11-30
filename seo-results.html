@@ -45,7 +45,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- GSAP -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
 
     <style>
         :root {
@@ -91,39 +91,144 @@
             width: 100%;
             height: auto;
             display: block;
+            cursor: zoom-in;
         }
+
+        /* Lightbox Modal */
+        .seo-lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 5, 7, 0.92);
+            backdrop-filter: blur(8px);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        .seo-lightbox.open { display: flex; }
+        .seo-lightbox img {
+            max-width: 95vw;
+            max-height: 88vh;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.15);
+            box-shadow: 0 24px 60px rgba(0,0,0,0.8);
+        }
+        .seo-lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        .seo-lightbox-close:hover { background: #ef4444; border-color: #ef4444; }
+
+        /* Mobile Drawer */
+        .mob-drawer-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 60;
+            backdrop-filter: blur(4px);
+        }
+        .mob-drawer-overlay.open { display: block; }
+        .mob-drawer {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: min(300px, 85vw);
+            height: 100vh;
+            background: #0a0b10;
+            border-left: 1px solid rgba(255,255,255,0.1);
+            z-index: 70;
+            padding: 84px 24px 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: right 0.3s ease;
+        }
+        .mob-drawer.open { right: 0; }
+        .mob-drawer a {
+            color: #94a3b8;
+            text-decoration: none;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+        }
+        .mob-drawer a:hover { color: var(--neon-cyan); }
     </style>
     <link rel="icon" type="image/webp" href="logo__2_-removebg-preview.webp">
 </head>
 <body>
 
     <!-- Header / Navbar -->
-    <nav class="fixed top-0 left-0 w-full z-50 px-6 py-4 flex justify-between items-center bg-black border-b border-white/10">
+    <nav class="fixed top-0 left-0 w-full z-50 px-6 py-4 flex justify-between items-center bg-black/90 backdrop-blur-md border-b border-white/10">
         <a href="index.html"><img src="logo__2_-removebg-preview.webp" alt="Zhoop Logo" class="h-12 w-auto object-contain"></a>
         <div class="hidden md:flex gap-8 text-sm font-medium">
             <a href="index.html#hero" class="hover:text-cyan-400 transition interactable">Home</a>
             <a href="index.html#process" class="hover:text-cyan-400 transition interactable">Services</a>
-            <a href="seo-results.html" class="text-cyan-400 font-bold transition interactable">SEO Results</a> <!-- Active Page -->
+            <a href="seo-results.html" class="text-cyan-400 font-bold transition interactable">SEO Results</a>
             <a href="social-media.html" class="hover:text-pink-400 transition interactable font-semibold" style="color:#ff6594;">Social Media 🔥</a>
             <a href="games.html" class="hover:text-cyan-400 transition interactable">Games</a>
+            <a href="blog.html" class="hover:text-cyan-400 transition interactable">Blog</a>
             <a href="index.html#work" class="hover:text-cyan-400 transition interactable">Work</a>
             <a href="index.html#contact" class="hover:text-cyan-400 transition interactable">Contact</a>
         </div>
-        <a href="https://wa.me/918169151456" target="_blank" class="interactable px-5 py-2 border border-cyan-400 text-cyan-400 rounded-full hover:bg-cyan-400 hover:text-black transition font-bold uppercase text-xs tracking-widest">
-            Let's Talk
-        </a>
+        <div class="flex items-center gap-3">
+            <a href="https://wa.me/918169151456" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-block interactable px-5 py-2 border border-cyan-400 text-cyan-400 rounded-full hover:bg-cyan-400 hover:text-black transition font-bold uppercase text-xs tracking-widest">
+                Let's Talk
+            </a>
+            <button type="button" id="seoMobToggle" class="md:hidden p-2 text-white border border-white/15 rounded-lg" aria-label="Open navigation menu" aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
     </nav>
 
+    <div id="seoMobOverlay" class="mob-drawer-overlay"></div>
+    <div id="seoMobDrawer" class="mob-drawer" aria-label="Mobile navigation">
+        <a href="index.html#hero">Home</a>
+        <a href="index.html#process">Services</a>
+        <a href="seo-results.html" style="color:#00f3ff;">SEO Results</a>
+        <a href="social-media.html" style="color:#ff6594;">Social Media 🔥</a>
+        <a href="games.html">Games</a>
+        <a href="blog.html">Blog</a>
+        <a href="index.html#work">Work</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="https://wa.me/918169151456" target="_blank" rel="noopener noreferrer" style="color:#00f3ff;border:none;margin-top:12px;">Let's Talk on WhatsApp →</a>
+    </div>
+
     <!-- Hero Section -->
-    <section class="pt-40 pb-20 px-6 text-center">
+    <section class="pt-40 pb-16 px-6 text-center">
         <div class="container mx-auto">
             <h1 class="text-5xl md:text-7xl font-black mb-6">
                 SEO <span class="gradient-text">RESULTS</span>
             </h1>
-            <p class="text-xl text-gray-400 max-w-2xl mx-auto mb-12">
+            <p class="text-xl text-gray-400 max-w-2xl mx-auto mb-10">
                 "We Rank, We Work." <br>
-                See how we transformed Mimi Cafe's online presence with datadriven SEO strategies.
+                See how we transformed Mimi Cafe's online presence with data-driven SEO strategies.
             </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto text-left">
+                <div class="bg-[#111] border border-white/10 rounded-xl p-5">
+                    <div class="text-2xl font-black text-cyan-400">#1 Rank</div>
+                    <div class="text-xs uppercase tracking-wider text-gray-400 mt-1">Best Cafe in Kalyan</div>
+                </div>
+                <div class="bg-[#111] border border-white/10 rounded-xl p-5">
+                    <div class="text-2xl font-black text-purple-400">Local + GMB</div>
+                    <div class="text-xs uppercase tracking-wider text-gray-400 mt-1">High-Intent Footfall</div>
+                </div>
+                <div class="bg-[#111] border border-white/10 rounded-xl p-5">
+                    <div class="text-2xl font-black text-green-400">Verified GSC</div>
+                    <div class="text-xs uppercase tracking-wider text-gray-400 mt-1">Click any report to zoom</div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -146,28 +251,28 @@
                 <div class="report-card p-4">
                     <h3 class="text-2xl font-bold mb-4 px-4 text-cyan-400">#1 Local Ranking</h3>
                     <p class="text-gray-400 mb-6 px-4">Dominating the "Best/Top Cafe in Kalyan" search queries. Our local SEO efforts pushed Mimi Cafe to the absolute top of the pack.</p>
-                    <img src="assets/seo-reports/best-cafe-in-kalyan.webp" alt="Local Ranking Proof" class="report-img rounded-xl">
+                    <img src="assets/seo-reports/best-cafe-in-kalyan.webp" alt="Local Ranking Proof" class="report-img rounded-xl" loading="lazy" decoding="async">
                 </div>
 
                 <!-- Result 2 -->
                 <div class="report-card p-4">
                     <h3 class="text-2xl font-bold mb-4 px-4 text-purple-400">Search Console Performance</h3>
                     <p class="text-gray-400 mb-6 px-4">Consistent growth in impressions and clicks. The graph shows the upward trajectory of organic traffic since our engagement.</p>
-                    <img src="assets/seo-reports/2.webp" alt="Search Console Graph" class="report-img rounded-xl">
+                    <img src="assets/seo-reports/2.webp" alt="Search Console Graph" class="report-img rounded-xl" loading="lazy" decoding="async">
                 </div>
 
                 <!-- Result 3 -->
                 <div class="report-card p-4">
                     <h3 class="text-2xl font-bold mb-4 px-4 text-green-400">Keyword Dominance</h3>
                     <p class="text-gray-400 mb-6 px-4">Ranking for high-intent keywords that drive actual foot traffic. We don't just target traffic; we target customers.</p>
-                    <img src="assets/seo-reports/1.webp" alt="Keyword Rankings" class="report-img rounded-xl">
+                    <img src="assets/seo-reports/1.webp" alt="Keyword Rankings" class="report-img rounded-xl" loading="lazy" decoding="async">
                 </div>
 
                  <!-- Result 4 -->
                  <div class="report-card p-4">
                     <h3 class="text-2xl font-bold mb-4 px-4 text-yellow-400">Detailed Analytics</h3>
                     <p class="text-gray-400 mb-6 px-4">A closer look at the data. Metrics that matter.</p>
-                    <img src="assets/seo-reports/3.webp" alt="Analytics Detail" class="report-img rounded-xl">
+                    <img src="assets/seo-reports/3.webp" alt="Analytics Detail" class="report-img rounded-xl" loading="lazy" decoding="async">
                 </div>
 
             </div>
@@ -175,7 +280,7 @@
              <!-- CTA -->
              <div class="text-center mt-20">
                 <h2 class="text-4xl font-bold mb-8">Ready to Rank #1?</h2>
-                <a href="https://wa.me/918169151456" target="_blank" class="inline-block px-10 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold rounded-full text-lg hover:scale-105 transition shadow-lg shadow-cyan-500/20">
+                <a href="https://wa.me/918169151456" target="_blank" rel="noopener noreferrer" class="inline-block px-10 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold rounded-full text-lg hover:scale-105 transition shadow-lg shadow-cyan-500/20">
                     Get Your SEO Audit
                 </a>
             </div>
@@ -183,22 +288,79 @@
         </div>
     </section>
 
+    <!-- Lightbox Modal -->
+    <div id="seoLightbox" class="seo-lightbox" role="dialog" aria-modal="true" aria-label="Zoomed SEO Report">
+        <button type="button" id="seoLightboxClose" class="seo-lightbox-close" aria-label="Close zoomed report">
+            <i class="fas fa-xmark"></i>
+        </button>
+        <img id="seoLightboxImg" src="" alt="Zoomed SEO Report">
+    </div>
+
     <!-- Footer -->
     <footer class="border-t border-white/10 pt-8 pb-8 px-6 bg-black">
         <div class="container mx-auto text-center">
             <div class="interactable inline-block mb-4">
                 <img src="logo__2_-removebg-preview.webp" alt="Zhoop Logo" class="h-10 w-auto object-contain mx-auto">
             </div>
-            <div class="text-gray-600 text-xs">
-                &copy; 2024 Zhoop Technologies. All Rights Reserved.
+            <div class="text-gray-400 text-xs">
+                &copy; 2026 Zhoop Technologies. All Rights Reserved.
             </div>
         </div>
     </footer>
 
     <script>
-        // Simple entry animation
-        gsap.from("h1", { opacity: 0, y: 30, duration: 1, ease: "power3.out" });
-        gsap.from(".report-card", { opacity: 0, y: 50, duration: 0.8, stagger: 0.2, ease: "power3.out", delay: 0.5 });
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof gsap !== 'undefined') {
+                gsap.from("h1", { opacity: 0, y: 30, duration: 0.9, ease: "power3.out" });
+                gsap.from(".report-card", { opacity: 0, y: 40, duration: 0.7, stagger: 0.15, ease: "power3.out", delay: 0.2 });
+            }
+
+            // Lightbox zoom
+            const lightbox = document.getElementById('seoLightbox');
+            const lightboxImg = document.getElementById('seoLightboxImg');
+            const lightboxClose = document.getElementById('seoLightboxClose');
+            document.querySelectorAll('.report-img').forEach(img => {
+                img.addEventListener('click', () => {
+                    lightboxImg.src = img.src;
+                    lightboxImg.alt = img.alt;
+                    lightbox.classList.add('open');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+            lightboxClose.addEventListener('click', closeLightbox);
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) closeLightbox();
+            });
+
+            // Mobile menu
+            const mobToggle = document.getElementById('seoMobToggle');
+            const mobDrawer = document.getElementById('seoMobDrawer');
+            const mobOverlay = document.getElementById('seoMobOverlay');
+            function closeMob() {
+                mobDrawer.classList.remove('open');
+                mobOverlay.classList.remove('open');
+                mobToggle.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = '';
+            }
+            mobToggle.addEventListener('click', () => {
+                const isOpen = mobDrawer.classList.toggle('open');
+                mobOverlay.classList.toggle('open', isOpen);
+                mobToggle.setAttribute('aria-expanded', String(isOpen));
+                document.body.style.overflow = isOpen ? 'hidden' : '';
+            });
+            mobOverlay.addEventListener('click', closeMob);
+            mobDrawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMob));
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeLightbox();
+                    closeMob();
+                }
+            });
+        });
     </script>
 </body>
 </html>

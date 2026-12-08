@@ -103,20 +103,24 @@
     window.addEventListener('scroll', updateScrollUI, { passive: true });
     updateScrollUI();
 
-    // ── PARTICLE CANVAS (3D Cyber Wave Mesh) ──
+    // ── PARTICLE CANVAS (3D Liquid Silver Wave Mesh) ──
     const canvas = document.getElementById('particle-canvas');
     if (canvas && canvas.getContext) {
         const ctx = canvas.getContext('2d');
         let W = 0;
         let H = 0;
+        let dpr = 1;
         let time = 0;
         let rafId = null;
+        let cols = 30;
+        let rows = 26;
+        let spacing = 46;
 
-        const focalLength = 400;
-        let angleX = 0.55;
-        let angleY = 0.45;
-        let targetAngleX = 0.55;
-        let targetAngleY = 0.45;
+        const focalLength = 420;
+        let angleX = 0.52;
+        let angleY = 0.42;
+        let targetAngleX = 0.52;
+        let targetAngleY = 0.42;
 
         let targetMouseX = 0;
         let targetMouseY = 0;
@@ -124,28 +128,45 @@
         let curMouseY = 0;
 
         function resizeCanvas() {
-            W = canvas.width = window.innerWidth;
-            H = canvas.height = window.innerHeight;
+            W = window.innerWidth;
+            H = window.innerHeight;
+            dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+            canvas.width = Math.floor(W * dpr);
+            canvas.height = Math.floor(H * dpr);
+            canvas.style.width = W + 'px';
+            canvas.style.height = H + 'px';
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            const isMobile = W < 768;
+            cols = isMobile ? 16 : 30;
+            rows = isMobile ? 16 : 26;
+            spacing = isMobile ? 54 : 46;
         }
         resizeCanvas();
         window.addEventListener('resize', resizeCanvas);
 
+        function updatePointerWave(clientX, clientY) {
+            targetMouseX = (clientX / Math.max(1, W)) * 2 - 1;
+            targetMouseY = (clientY / Math.max(1, H)) * 2 - 1;
+            targetAngleY = 0.42 + targetMouseX * 0.14;
+            targetAngleX = 0.52 + targetMouseY * 0.14;
+        }
+
         document.addEventListener('mousemove', e => {
-            targetMouseX = (e.clientX / window.innerWidth) * 2 - 1;
-            targetMouseY = (e.clientY / window.innerHeight) * 2 - 1;
-            targetAngleY = 0.45 + targetMouseX * 0.15;
-            targetAngleX = 0.55 + targetMouseY * 0.15;
+            updatePointerWave(e.clientX, e.clientY);
+        }, { passive: true });
+
+        document.addEventListener('touchmove', e => {
+            if (e.touches && e.touches[0]) {
+                updatePointerWave(e.touches[0].clientX, e.touches[0].clientY);
+            }
         }, { passive: true });
 
         window.addEventListener('scroll', () => {
             const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
             const scrolled = window.scrollY / maxScroll;
-            targetAngleY = 0.45 + targetMouseX * 0.15 + scrolled * 0.5;
+            targetAngleY = 0.42 + targetMouseX * 0.14 + scrolled * 0.48;
         }, { passive: true });
-
-        const cols = 28;
-        const rows = 28;
-        const spacing = 45;
 
         function project3D(x, y, z) {
             const cosY = Math.cos(angleY), sinY = Math.sin(angleY);
@@ -156,7 +177,7 @@
             const y2 = y * cosX - z1 * sinX;
             const z2 = y * sinX + z1 * cosX;
 
-            const zPos = z2 + 800;
+            const zPos = z2 + 820;
             if (zPos <= 10) return null;
 
             const scale = focalLength / zPos;
@@ -164,18 +185,19 @@
                 x: W / 2 + x1 * scale,
                 y: H / 2 + y2 * scale,
                 depth: zPos,
-                scale: scale
+                scale: scale,
+                crest: Math.max(0, Math.min(1, (26 - y) / 56))
             };
         }
 
         function drawMeshFrame() {
             ctx.clearRect(0, 0, W, H);
-            time += 0.025;
+            time += 0.022;
 
-            curMouseX += (targetMouseX - curMouseX) * 0.08;
-            curMouseY += (targetMouseY - curMouseY) * 0.08;
-            angleX += (targetAngleX - angleX) * 0.08;
-            angleY += (targetAngleY - angleY) * 0.08;
+            curMouseX += (targetMouseX - curMouseX) * 0.07;
+            curMouseY += (targetMouseY - curMouseY) * 0.07;
+            angleX += (targetAngleX - angleX) * 0.07;
+            angleY += (targetAngleY - angleY) * 0.07;
 
             const projectedPoints = [];
 
@@ -186,32 +208,35 @@
                     const z = (r - rows / 2) * spacing;
 
                     const distFromCenter = Math.sqrt(x * x + z * z);
-                    const wave1 = Math.sin(distFromCenter * 0.012 - time * 1.5) * 28;
-                    const wave2 = Math.cos(x * 0.008 + time) * Math.sin(z * 0.008 + time) * 16;
+                    const wave1 = Math.sin(distFromCenter * 0.011 - time * 1.45) * 30;
+                    const wave2 = Math.cos(x * 0.0085 + time * 1.1) * Math.sin(z * 0.0085 + time * 0.9) * 18;
+                    const wave3 = Math.sin((x + z) * 0.006 - time) * 8;
 
-                    const mouseDistX = x - curMouseX * 300;
-                    const mouseDistZ = z - curMouseY * 300;
+                    const mouseDistX = x - curMouseX * 280;
+                    const mouseDistZ = z - curMouseY * 280;
                     const mouseDist = Math.sqrt(mouseDistX * mouseDistX + mouseDistZ * mouseDistZ);
-                    const mouseFactor = Math.max(0, 150 - mouseDist) / 150;
-                    const mouseRipple = Math.sin(mouseDist * 0.05 - time * 4) * 35 * mouseFactor;
+                    const mouseFactor = Math.max(0, 160 - mouseDist) / 160;
+                    const mouseRipple = Math.sin(mouseDist * 0.048 - time * 3.8) * 34 * mouseFactor;
 
-                    projectedPoints[c][r] = project3D(x, wave1 + wave2 + mouseRipple, z);
+                    projectedPoints[c][r] = project3D(x, wave1 + wave2 + wave3 + mouseRipple, z);
                 }
             }
 
-            ctx.lineWidth = 0.65;
+            ctx.lineWidth = 0.72;
             for (let c = 0; c < cols; c++) {
                 for (let r = 0; r < rows; r++) {
                     const p = projectedPoints[c][r];
                     if (!p) continue;
 
-                    const baseAlpha = Math.min(0.18, p.scale * 0.14) * (1 - (p.depth - 400) / 900);
+                    const baseAlpha = Math.min(0.22, p.scale * 0.16) * (1 - (p.depth - 400) / 920);
                     if (baseAlpha <= 0) continue;
+
+                    const crestAlpha = baseAlpha * (0.55 + p.crest * 0.95);
 
                     if (c < cols - 1) {
                         const pRight = projectedPoints[c + 1][r];
                         if (pRight) {
-                            ctx.strokeStyle = `rgba(0, 245, 255, ${baseAlpha})`;
+                            ctx.strokeStyle = `rgba(241, 245, 249, ${crestAlpha})`;
                             ctx.beginPath();
                             ctx.moveTo(p.x, p.y);
                             ctx.lineTo(pRight.x, pRight.y);
@@ -222,7 +247,7 @@
                     if (r < rows - 1) {
                         const pBottom = projectedPoints[c][r + 1];
                         if (pBottom) {
-                            ctx.strokeStyle = `rgba(168, 85, 247, ${baseAlpha})`;
+                            ctx.strokeStyle = `rgba(148, 163, 184, ${baseAlpha * 0.85})`;
                             ctx.beginPath();
                             ctx.moveTo(p.x, p.y);
                             ctx.lineTo(pBottom.x, pBottom.y);
@@ -237,21 +262,24 @@
                     const p = projectedPoints[c][r];
                     if (!p) continue;
 
-                    const depthFade = 1 - (p.depth - 400) / 900;
+                    const depthFade = 1 - (p.depth - 400) / 920;
                     if (depthFade <= 0) continue;
 
                     ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.scale * 0.9, 0, Math.PI * 2);
-                    ctx.fillStyle = c % 4 === 0
-                        ? `rgba(0, 245, 255, ${0.42 * depthFade})`
-                        : `rgba(236, 72, 153, ${0.38 * depthFade})`;
+                    ctx.arc(p.x, p.y, p.scale * (0.7 + p.crest * 0.65), 0, Math.PI * 2);
+                    ctx.fillStyle = p.crest > 0.55
+                        ? `rgba(255, 255, 255, ${0.52 * depthFade})`
+                        : `rgba(203, 213, 225, ${0.32 * depthFade})`;
                     ctx.fill();
                 }
             }
         }
 
-        function animateCanvas() {
-            if (!document.hidden) {
+        let lastFrameTime = 0;
+        function animateCanvas(now) {
+            const minFrameInterval = W < 768 ? 33 : 0; // ~30fps cap on mobile for battery & smoothness
+            if (!document.hidden && (!lastFrameTime || now - lastFrameTime >= minFrameInterval)) {
+                lastFrameTime = now;
                 drawMeshFrame();
             }
             rafId = requestAnimationFrame(animateCanvas);
@@ -344,9 +372,13 @@
         let auraRaf = null;
 
         const moveAura = () => {
-            ax += (tx - ax) * 0.18;
-            ay += (ty - ay) * 0.18;
+            ax += (tx - ax) * 0.22;
+            ay += (ty - ay) * 0.22;
             aura.style.transform = `translate(${ax}px, ${ay}px) translate(-50%, -50%)`;
+            if (Math.abs(tx - ax) < 0.25 && Math.abs(ty - ay) < 0.25) {
+                auraRaf = null;
+                return;
+            }
             auraRaf = requestAnimationFrame(moveAura);
         };
 
@@ -356,8 +388,8 @@
             if (!aura.classList.contains('active')) {
                 ax = tx; ay = ty;
                 aura.classList.add('active');
-                if (!auraRaf) moveAura();
             }
+            if (!auraRaf) auraRaf = requestAnimationFrame(moveAura);
             const interactive = e.target.closest('a, button, .hp-work-card, .hp-service-card, .hp-app-strip, .hp-team-card, .hp-mini-proof, .s-card, .w-card');
             aura.classList.toggle('hovering', Boolean(interactive));
         }, { passive: true });
@@ -367,8 +399,8 @@
         });
     }
 
-    // ── 3D PARALLAX TILT & MOUSE SPOTLIGHT ON CARDS ──
-    if (hasGSAP && !prefersReducedMotion) {
+    // ── 3D PARALLAX TILT & MOUSE SPOTLIGHT ON CARDS (DESKTOP FINE POINTER) ──
+    if (hasGSAP && !prefersReducedMotion && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
         document.querySelectorAll('.s-card, .w-card, .hp-work-card, .hp-service-card, .hp-app-strip, .hp-team-card, .hp-mini-proof, .hp-hero-board').forEach(card => {
             const isSmallCard = card.classList.contains('hp-mini-proof') || card.classList.contains('hp-hero-board');
             const maxTilt = isSmallCard ? 6 : 10;
@@ -515,6 +547,7 @@
                 '.hp-clients-row > *',
                 '.hp-work-grid > *',
                 '.hp-apps-row > *',
+                '.hp-services-growth > *',
                 '.hp-services-grid > *',
                 '.hp-pillars-grid > *',
                 '.hp-team-grid > *'
@@ -524,14 +557,15 @@
                 if (els.length > 0) {
                     gsap.from(els, {
                         opacity: 0,
-                        y: 24,
-                        scale: 0.97,
-                        duration: 0.6,
+                        y: 22,
+                        scale: 0.98,
+                        duration: 0.55,
                         stagger: 0.06,
                         ease: 'power3.out',
+                        clearProps: 'transform',
                         scrollTrigger: {
                             trigger: els[0].parentElement,
-                            start: 'top 86%',
+                            start: 'top 90%',
                             once: true
                         }
                     });
@@ -714,41 +748,146 @@
         });
     }
 
+    // Shared helper to pre-select a service and scroll smoothly to inquiry form
+    function inquireAboutService(serviceVal) {
+        const selectEl = document.getElementById('cf-service');
+        const contactEl = document.getElementById('contact');
+        const nameEl = document.getElementById('cf-name');
+
+        if (selectEl && serviceVal) {
+            const matchedOption = Array.from(selectEl.options).find(opt => opt.value === serviceVal);
+            if (matchedOption) {
+                selectEl.value = serviceVal;
+            }
+        }
+        if (contactEl) {
+            const navHeight = 76;
+            const pos = contactEl.getBoundingClientRect().top + window.pageYOffset - navHeight;
+            window.scrollTo({ top: pos, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+            setTimeout(() => {
+                if (nameEl) nameEl.focus({ preventScroll: true });
+            }, 600);
+        }
+        if (serviceVal) {
+            showToast(`Selected "${serviceVal}" — tell us about your project!`);
+        }
+    }
+
     // Service cards: click to pre-fill contact form and scroll smoothly
     document.querySelectorAll('.s-card[data-service], .hp-service-card[data-service]').forEach(card => {
-        const selectService = () => {
-            const serviceVal = card.getAttribute('data-service');
-            const selectEl = document.getElementById('cf-service');
-            const contactEl = document.getElementById('contact');
-            const nameEl = document.getElementById('cf-name');
-
-            if (selectEl && serviceVal) {
-                const matchedOption = Array.from(selectEl.options).find(opt => opt.value === serviceVal);
-                if (matchedOption) {
-                    selectEl.value = serviceVal;
-                }
-            }
-            if (contactEl) {
-                const navHeight = 76;
-                const pos = contactEl.getBoundingClientRect().top + window.pageYOffset - navHeight;
-                window.scrollTo({ top: pos, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-                setTimeout(() => {
-                    if (nameEl) nameEl.focus({ preventScroll: true });
-                }, 600);
-            }
-            if (serviceVal) {
-                showToast(`Selected "${serviceVal}" — tell us about your project!`);
-            }
+        const handleSelect = (e) => {
+            if (e) e.stopPropagation();
+            inquireAboutService(card.getAttribute('data-service'));
         };
 
-        card.addEventListener('click', selectService);
+        card.addEventListener('click', handleSelect);
         card.addEventListener('keydown', e => {
             if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
-                selectService();
+                handleSelect(e);
             }
         });
     });
+
+    // ── STICKY SPLIT-SCREEN SERVICES SCROLL STORY ──
+    function initServicesScrollStory() {
+        const storyRoot = document.getElementById('servicesScrollStory');
+        if (!storyRoot) return;
+
+        const stepCards = Array.from(storyRoot.querySelectorAll('.hp-story-card[data-story-step]'));
+        const stagePanels = Array.from(storyRoot.querySelectorAll('[data-stage-panel]'));
+        const stageDots = Array.from(storyRoot.querySelectorAll('[data-stage-dot]'));
+        const stagePathEl = document.getElementById('storyStagePath');
+        const stageFrameEl = storyRoot.querySelector('.hp-stage-frame');
+        const stageCtaBtn = document.getElementById('storyStageCta');
+        const prevBtn = document.getElementById('storyPrevBtn');
+        const nextBtn = document.getElementById('storyNextBtn');
+
+        const meta = [
+            { path: 'zhoop.in / 01 · website-development', cta: 'Start Website Development', service: 'Website Development' },
+            { path: 'zhoop.in / 02 · mobile-app-builds', cta: 'Start App Development', service: 'App Development' },
+            { path: 'zhoop.in / 03 · ai-calling-agents', cta: 'Build My AI Calling Agent', service: 'Customized AI Calling Agent' },
+            { path: 'zhoop.in / 04 · custom-crm-ai-voice', cta: 'Build Custom CRM + AI', service: 'Custom CRM with AI Calling Agent' }
+        ];
+
+        let activeStep = 0;
+
+        function setActiveStep(idx, scrollIntoView = false) {
+            const clamped = Math.max(0, Math.min(stepCards.length - 1, idx));
+            activeStep = clamped;
+
+            stepCards.forEach((c, i) => c.classList.toggle('is-active', i === clamped));
+            stagePanels.forEach((p, i) => p.classList.toggle('is-active', i === clamped));
+            stageDots.forEach((d, i) => d.classList.toggle('is-active', i === clamped));
+            if (stageFrameEl) stageFrameEl.setAttribute('data-active-step', String(clamped));
+
+            const info = meta[clamped] || meta[0];
+            if (stagePathEl) stagePathEl.textContent = info.path;
+            if (stageCtaBtn) {
+                const span = stageCtaBtn.querySelector('span');
+                if (span) span.textContent = info.cta;
+                stageCtaBtn.setAttribute('data-service', info.service);
+            }
+
+            if (scrollIntoView && stepCards[clamped]) {
+                const targetTop = stepCards[clamped].getBoundingClientRect().top + window.pageYOffset - 115;
+                window.scrollTo({ top: targetTop, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+            }
+        }
+
+        // Scroll-driven synchronization on desktop
+        let scrollRaf = null;
+        function syncStoryOnScroll() {
+            scrollRaf = null;
+            if (window.innerWidth <= 900) return;
+
+            const focusY = window.innerHeight * 0.42;
+            let bestIdx = activeStep;
+            let bestDist = Infinity;
+
+            stepCards.forEach((card, i) => {
+                const rect = card.getBoundingClientRect();
+                const center = rect.top + rect.height / 2;
+                const dist = Math.abs(center - focusY);
+                if (dist < bestDist) {
+                    bestDist = dist;
+                    bestIdx = i;
+                }
+            });
+
+            if (bestIdx !== activeStep) {
+                setActiveStep(bestIdx, false);
+            }
+        }
+
+        window.addEventListener('scroll', () => {
+            if (!scrollRaf) {
+                scrollRaf = requestAnimationFrame(syncStoryOnScroll);
+            }
+        }, { passive: true });
+
+        stepCards.forEach((card, i) => {
+            card.addEventListener('click', (e) => {
+                if (e.target.closest('[data-service]')) return;
+                setActiveStep(i, false);
+            });
+        });
+
+        stageDots.forEach((dot, i) => {
+            dot.addEventListener('click', () => setActiveStep(i, true));
+        });
+
+        prevBtn?.addEventListener('click', () => setActiveStep(activeStep - 1, true));
+        nextBtn?.addEventListener('click', () => setActiveStep(activeStep + 1, true));
+        stageCtaBtn?.addEventListener('click', () => {
+            const svc = stageCtaBtn.getAttribute('data-service') || meta[activeStep].service;
+            inquireAboutService(svc);
+        });
+
+        setActiveStep(0, false);
+    }
+
+    initServicesScrollStory();
 
     // ── INTERACTIVE CAPABILITY SPOTLIGHT TABS + AUTO-CYCLE PROGRESS ──
     const tabBtns = Array.from(document.querySelectorAll('.hp-tab-btn'));

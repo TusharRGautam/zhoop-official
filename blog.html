@@ -42,8 +42,9 @@
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
     
-    <!-- FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- FontAwesome (Non-blocking) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
 
     <style>
         :root {
@@ -226,7 +227,9 @@
         }
         .mob-drawer a:hover { color: var(--neon-cyan); }
     </style>
-    <link rel="icon" type="image/webp" href="logo__2_-removebg-preview.webp">
+    <link rel="icon" type="image/svg+xml" href="favicon-z.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="favicon-z.png">
+    <link rel="apple-touch-icon" href="favicon-z.png">
 </head>
 <body>
 
@@ -237,7 +240,7 @@
         </a>
         <div class="hidden md:flex gap-8 text-sm font-medium">
             <a href="index.html#hero" class="hover:text-cyan-400 transition">Home</a>
-            <a href="index.html#process" class="hover:text-cyan-400 transition">Services</a>
+            <a href="index.html#services" class="hover:text-cyan-400 transition">Services</a>
             <a href="index.html#clients" class="hover:text-cyan-400 transition">Clients</a>
             <a href="games.html" class="hover:text-cyan-400 transition">Games</a>
             <a href="social-media.html" class="hover:text-pink-400 transition font-semibold" style="color:#ff6594;">Social Media 🔥</a>
@@ -259,7 +262,7 @@
     <div id="blogMobOverlay" class="mob-drawer-overlay"></div>
     <div id="blogMobDrawer" class="mob-drawer" aria-label="Mobile navigation">
         <a href="index.html#hero">Home</a>
-        <a href="index.html#process">Services</a>
+        <a href="index.html#services">Services</a>
         <a href="index.html#clients">Clients</a>
         <a href="games.html">Games</a>
         <a href="social-media.html" style="color:#ff6594;">Social Media 🔥</a>
@@ -287,7 +290,8 @@
             <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-10">
                 <div class="flex flex-wrap gap-2 justify-center" id="blogFilters">
                     <button type="button" class="blog-filter-pill active" data-cat="all">All Articles</button>
-                    <button type="button" class="blog-filter-pill" data-cat="web">Web &amp; E-Commerce</button>
+                    <button type="button" class="blog-filter-pill" data-cat="ai">AI Calling &amp; CRM</button>
+                    <button type="button" class="blog-filter-pill" data-cat="web">Web, Apps &amp; E-Com</button>
                     <button type="button" class="blog-filter-pill" data-cat="growth">SEO &amp; Meta Ads</button>
                     <button type="button" class="blog-filter-pill" data-cat="creative">Video &amp; Content</button>
                 </div>
@@ -299,6 +303,68 @@
 
             <!-- Blog Grid -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- New SEO Blog 1: AI Calling Agent -->
+                <article class="blog-card">
+                    <div class="blog-image-container">
+                        <img src="CRM.webp" alt="AI Calling Agent in India 2026 Guide" class="blog-image" loading="lazy" decoding="async">
+                        <div class="blog-date">
+                            <span>Dec 2026</span>
+                        </div>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-category">AI Calling Agents</div>
+                        <h2 class="blog-title">AI Calling Agent in India (2026): Cost, Benefits &amp; Voice Automation</h2>
+                        <p class="blog-excerpt">
+                            Discover how customized 24/7 Hindi, Hinglish &amp; English AI voice agents qualify real estate, clinic, and D2C leads under 10 seconds and log straight into CRM.
+                        </p>
+                        <div class="blog-meta">
+                            <span class="blog-read-time"><i class="fas fa-clock"></i> 6 min read</span>
+                            <a href="blog-ai-calling-agent.html" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- New SEO Blog 2: Custom CRM with AI -->
+                <article class="blog-card">
+                    <div class="blog-image-container">
+                        <img src="CRM.webp" alt="Custom CRM with AI Calling Integration" class="blog-image" loading="lazy" decoding="async" style="object-position: right center;">
+                        <div class="blog-date">
+                            <span>Dec 2026</span>
+                        </div>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-category">Custom CRM &amp; AI</div>
+                        <h2 class="blog-title">Custom CRM vs Ready-Made SaaS: Why Teams Switch to AI CRM</h2>
+                        <p class="blog-excerpt">
+                            Eliminate recurring per-seat SaaS fees and wire 24/7 AI call summaries, intent scoring, and automated WhatsApp follow-ups inside a custom CRM you own.
+                        </p>
+                        <div class="blog-meta">
+                            <span class="blog-read-time"><i class="fas fa-clock"></i> 5 min read</span>
+                            <a href="blog-custom-crm-ai.html" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- New SEO Blog 3: App Development -->
+                <article class="blog-card">
+                    <div class="blog-image-container">
+                        <img src="gameskite_app_mockup.png" alt="Android and iOS App Development Cost India 2026" class="blog-image" style="object-fit: contain; background: #0d111a; padding: 14px;" loading="lazy" decoding="async">
+                        <div class="blog-date">
+                            <span>Dec 2026</span>
+                        </div>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-category">Mobile App Development</div>
+                        <h2 class="blog-title">Android &amp; iOS App Development Cost &amp; Timeline in India (2026)</h2>
+                        <p class="blog-excerpt">
+                            Planning a consumer app or User + Partner marketplace? Explore realistic build timelines, Play Store testing rules, and launch architecture from Zhoop Mumbai.
+                        </p>
+                        <div class="blog-meta">
+                            <span class="blog-read-time"><i class="fas fa-clock"></i> 5 min read</span>
+                            <a href="blog-app-development.html" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </article>
                 <!-- Blog Post 1: Web Development -->
                 <article class="blog-card">
                     <div class="blog-image-container">
@@ -525,7 +591,8 @@
             let activeCat = 'all';
 
             const catMap = {
-                web: ['web development', 'development', 'landing pages', 'e-commerce'],
+                ai: ['ai calling agents', 'custom crm & ai'],
+                web: ['web development', 'development', 'landing pages', 'e-commerce', 'mobile app development'],
                 growth: ['seo', 'digital marketing'],
                 creative: ['video production', 'content marketing']
             };

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <radialGradient id="obsidianBg" cx="35%" cy="25%" r="85%">
+      <stop offset="0%" stop-color="#181c26"/>
+      <stop offset="60%" stop-color="#0b0e14"/>
+      <stop offset="100%" stop-color="#05070a"/>
+    </radialGradient>
+    <linearGradient id="silverRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="45%" stop-color="#94a3b8" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#f8fafc" stop-opacity="0.58"/>
+    </linearGradient>
+    <linearGradient id="zPink" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbc4dc"/>
+      <stop offset="55%" stop-color="#f5a0c4"/>
+      <stop offset="100%" stop-color="#ea7aa9"/>
+    </linearGradient>
+    <filter id="zGlow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <!-- Obsidian Badge with Liquid Silver Rim -->
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#obsidianBg)" stroke="url(#silverRim)" stroke-width="5"/>
+
+  <!-- Signature Slanted 3D Extruded Z matching Zhoop Logo -->
+  <g filter="url(#zGlow)" transform="translate(8, 6)">
+    <!-- Dark 3D Extrusion Layer (back-left depth) -->
+    <g transform="translate(-10, -10)" fill="none" stroke="#1e222d" stroke-width="34" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 74 88 C 102 82, 138 78, 174 74 L 74 176 C 110 170, 146 164, 180 156"/>
+    </g>
+    <g transform="translate(-5, -5)" fill="none" stroke="#151820" stroke-width="32" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 74 88 C 102 82, 138 78, 174 74 L 74 176 C 110 170, 146 164, 180 156"/>
+    </g>
+
+    <!-- Front Pastel Pink Z Stroke -->
+    <path d="M 74 88 C 102 82, 138 78, 174 74 L 74 176 C 110 170, 146 164, 180 156"
+          fill="none" stroke="url(#zPink)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

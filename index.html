@@ -24,20 +24,26 @@
     <meta property="og:title" content="Zhoop | Websites, Apps, AI Calling Agents &amp; Custom CRM">
     <meta property="og:description" content="Custom websites, Android/iOS apps, 24/7 AI calling agents, and AI-powered custom CRMs engineered for scale.">
     <meta property="og:image" content="https://zhoop.in/logo__2_-removebg-preview.webp">
+    <meta name="theme-color" content="#07090d">
 
-    <!-- Google Fonts -->
+    <!-- Resource Hints & Critical Asset Preloads -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preload" as="image" href="logo__2_-removebg-preview.webp" fetchpriority="high">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
-    <!-- FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Non-blocking FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
 
-    <!-- GSAP -->
+    <!-- GSAP (deferred) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
 
-    <link rel="icon" type="image/webp" href="logo__2_-removebg-preview.webp">
+    <link rel="icon" type="image/svg+xml" href="favicon-z.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="favicon-z.png">
+    <link rel="apple-touch-icon" href="favicon-z.png">
     <link rel="stylesheet" href="css/style.css">
 
     <!-- Structured Data (JSON-LD) -->
@@ -74,7 +80,7 @@
     <!-- ── CLEAN COMPACT NAVIGATION ── -->
     <nav id="main-nav" aria-label="Main navigation">
         <a href="#hero" aria-label="Zhoop Home">
-            <img src="logo__2_-removebg-preview.webp" alt="Zhoop" class="nav-logo">
+            <img src="logo__2_-removebg-preview.webp" alt="Zhoop" class="nav-logo" fetchpriority="high" decoding="async">
         </a>
         <ul class="nav-links">
             <li><a href="#ai-crm-studio">AI &amp; CRM</a></li>
@@ -118,6 +124,7 @@
                 <!-- Left: Crisp Value Proposition -->
                 <div>
                     <div class="hp-pill">
+                        <img src="favicon-z.png" alt="" style="width:16px;height:16px;border-radius:4px;flex-shrink:0;">
                         <span class="hp-pill-dot"></span>
                         Websites · Apps · AI Calling Agents · Custom CRM
                     </div>
@@ -168,14 +175,17 @@
                             <span style="background:#febc2e;"></span>
                             <span style="background:#28c840;"></span>
                         </div>
-                        <span style="font-size:0.68rem; color:var(--muted); font-family:monospace;">zhoop.in / flagship-stack</span>
+                        <span style="display:inline-flex;align-items:center;gap:6px;font-size:0.68rem; color:var(--muted); font-family:monospace;">
+                            <img src="favicon-z.png" alt="" style="width:14px;height:14px;border-radius:3px;">
+                            zhoop.in / flagship-stack
+                        </span>
                     </div>
 
                     <div class="hp-board-grid">
-                        <a href="#ai-crm-studio" class="hp-mini-proof" style="border-color:rgba(0,245,255,0.28);">
-                            <div class="hp-mini-thumb" style="padding:10px; background:radial-gradient(circle at top right, rgba(0,245,255,0.18), #111a2e);">
+                        <a href="#ai-crm-studio" class="hp-mini-proof" style="border-color:rgba(226,232,240,0.3);">
+                            <div class="hp-mini-thumb" style="padding:10px; background:radial-gradient(circle at top right, rgba(248,250,252,0.16), #0d111a);">
                                 <div style="text-align:center;">
-                                    <i class="fas fa-headset" style="font-size:1.4rem; color:var(--cyan); margin-bottom:4px;"></i>
+                                    <i class="fas fa-headset" style="font-size:1.4rem; color:#f8fafc; margin-bottom:4px;"></i>
                                     <div style="font-size:0.64rem; font-weight:700; color:#e2e8f0;">Hindi · English · 24/7</div>
                                 </div>
                             </div>
@@ -185,9 +195,9 @@
                             </div>
                         </a>
 
-                        <a href="#ai-crm-studio" class="hp-mini-proof" style="border-color:rgba(168,85,247,0.28);">
+                        <a href="#ai-crm-studio" class="hp-mini-proof" style="border-color:rgba(203,213,225,0.24);">
                             <div class="hp-mini-thumb">
-                                <img src="CRM.webp" alt="Custom CRM with AI Calling Agent">
+                                <img src="CRM.webp" alt="Custom CRM with AI Calling Agent" decoding="async">
                             </div>
                             <div>
                                 <div class="hp-mini-title">Custom AI CRM</div>
@@ -197,7 +207,7 @@
 
                         <a href="#work" class="hp-mini-proof">
                             <div class="hp-mini-thumb">
-                                <img src="lunarsteps_mockup.png" alt="Website Development">
+                                <img src="lunarsteps_mockup.png" alt="Website Development" loading="lazy" decoding="async">
                             </div>
                             <div>
                                 <div class="hp-mini-title">Website Development</div>
@@ -207,7 +217,7 @@
 
                         <a href="#apps" class="hp-mini-proof">
                             <div class="hp-mini-thumb">
-                                <img src="gameskite_app_mockup.png" alt="Mobile App Development">
+                                <img src="gameskite_app_mockup.png" alt="Mobile App Development" loading="lazy" decoding="async">
                             </div>
                             <div>
                                 <div class="hp-mini-title">App Development</div>
@@ -290,6 +300,25 @@
                 </div>
             </div>
         </section>
+
+        <!-- ── 3D WAVY LIQUID SILVER DIVIDER ── -->
+        <div class="hp-wave-divider" aria-hidden="true">
+            <svg viewBox="0 0 2400 60" preserveAspectRatio="none" class="hp-wave-layer-1">
+                <path d="M0,30 C300,58 600,2 900,30 C1050,44 1125,38 1200,30 C1500,58 1800,2 2100,30 C2250,44 2325,38 2400,30 L2400,60 L0,60 Z" fill="url(#silverWaveGradA)"/>
+                <defs>
+                    <linearGradient id="silverWaveGradA" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#64748b"/>
+                        <stop offset="25%" stop-color="#f8fafc"/>
+                        <stop offset="50%" stop-color="#94a3b8"/>
+                        <stop offset="75%" stop-color="#f8fafc"/>
+                        <stop offset="100%" stop-color="#64748b"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+            <svg viewBox="0 0 2400 60" preserveAspectRatio="none" class="hp-wave-layer-2">
+                <path d="M0,36 C250,8 550,56 850,30 C1020,16 1110,24 1200,36 C1450,8 1750,56 2050,30 C2220,16 2310,24 2400,36 L2400,60 L0,60 Z" fill="#cbd5e1"/>
+            </svg>
+        </div>
 
         <!-- ── INTERACTIVE AI CALLING AGENT + CUSTOM CRM LIVE SIMULATOR ── -->
         <section id="ai-crm-studio" class="hp-section">
@@ -423,6 +452,69 @@
                                 <span>Build My AI Calling + CRM</span>
                                 <i class="fas fa-arrow-right"></i>
                             </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── OUR FLAGSHIP IN-HOUSE PRODUCT: CRMKARO ── -->
+        <section id="our-product" class="hp-section" style="padding-top:20px; padding-bottom:24px;">
+            <div class="hp-container">
+                <div class="hp-product-banner">
+                    <div class="hp-product-grid">
+                        <div>
+                            <div class="hp-product-badge">
+                                <i class="fas fa-bolt"></i>
+                                <span>Our Product · Made by Zhoop</span>
+                            </div>
+                            <h2 class="hp-title" style="margin-bottom:10px;">
+                                CRMKaro — All-in-One <span class="text-gradient-hero">Business Operating System</span>
+                            </h2>
+                            <p class="hp-sub" style="max-width:100%; margin-bottom:4px;">
+                                Built in-house by Zhoop Technologies, <strong>CRMKaro</strong> replaces scattered spreadsheets, billing apps, and manual follow-ups with one unified workspace for <strong>Coaching Academies, Agencies, Real Estate Teams &amp; SMBs</strong>.
+                            </p>
+
+                            <div class="hp-product-pillars">
+                                <div class="hp-product-pill-item">
+                                    <div class="hp-product-pill-title"><i class="fas fa-magnet" style="color:#4ade80;"></i> Meta &amp; Google Lead Sync</div>
+                                    <div class="hp-product-pill-sub">Auto-capture ads &amp; web inquiries into Kanban sales pipelines with telecaller logs.</div>
+                                </div>
+                                <div class="hp-product-pill-item">
+                                    <div class="hp-product-pill-title"><i class="fab fa-whatsapp" style="color:#4ade80;"></i> 1-Click Collect &amp; Bills</div>
+                                    <div class="hp-product-pill-sub">Instant UPI/Razorpay payments &amp; branded GST/PDF receipts sent straight on WhatsApp.</div>
+                                </div>
+                                <div class="hp-product-pill-item">
+                                    <div class="hp-product-pill-title"><i class="fas fa-users-gear" style="color:#7dd3fc;"></i> Batches, Attendance &amp; HR</div>
+                                    <div class="hp-product-pill-sub">Track student/client rosters, daily attendance, staff payroll &amp; salary slips cleanly.</div>
+                                </div>
+                                <div class="hp-product-pill-item">
+                                    <div class="hp-product-pill-title"><i class="fas fa-wallet" style="color:#fbbf24;"></i> Kharcha &amp; Custom Modes</div>
+                                    <div class="hp-product-pill-sub">Live expense ledgers + modular industry modes starting at ₹249/mo (30-day free trial).</div>
+                                </div>
+                            </div>
+
+                            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                                <a href="https://crmkaro.com/" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                                    <span>Explore CRMKaro.com</span>
+                                    <i class="fas fa-arrow-up-right-from-square"></i>
+                                </a>
+                                <a href="#contact" class="btn-ghost">
+                                    <span>Request Custom CRM Demo</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="hp-product-visual">
+                            <div class="hp-browser-bar" style="padding:2px 4px 8px;">
+                                <div class="hp-browser-dots"><span style="background:#ff5f57;"></span><span style="background:#febc2e;"></span><span style="background:#28c840;"></span></div>
+                                <div class="hp-browser-url">crmkaro.com · Made by Zhoop</div>
+                            </div>
+                            <img src="CRM.webp" alt="CRMKaro All-in-One Business Operating System built by Zhoop" loading="lazy" decoding="async">
+                            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px; font-size:0.72rem; color:#cbd5e1;">
+                                <span><i class="fas fa-shield-halved" style="color:#4ade80;margin-right:5px;"></i>Zero Setup Fee · 30-Day Trial</span>
+                                <strong style="color:#86efac;">Starts at ₹249/mo</strong>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -723,7 +815,17 @@
             </div>
         </section>
 
-        <!-- ── COMPACT SERVICES + INTERACTIVE CAPABILITY PROOF ── -->
+        <!-- ── 3D WAVY LIQUID SILVER DIVIDER ── -->
+        <div class="hp-wave-divider" aria-hidden="true">
+            <svg viewBox="0 0 2400 60" preserveAspectRatio="none" class="hp-wave-layer-1">
+                <path d="M0,28 C300,54 600,4 900,28 C1050,40 1125,34 1200,28 C1500,54 1800,4 2100,28 C2250,40 2325,34 2400,28 L2400,60 L0,60 Z" fill="#cbd5e1"/>
+            </svg>
+            <svg viewBox="0 0 2400 60" preserveAspectRatio="none" class="hp-wave-layer-2">
+                <path d="M0,38 C280,10 560,56 880,32 C1040,20 1120,28 1200,38 C1480,10 1760,56 2080,32 C2240,20 2320,28 2400,38 L2400,60 L0,60 Z" fill="#94a3b8"/>
+            </svg>
+        </div>
+
+        <!-- ── FLAGSHIP SERVICES BENTO + INTERACTIVE CAPABILITY PROOF ── -->
         <section id="services" class="hp-section hp-section-alt">
             <div class="hp-container">
                 <div class="hp-sec-head">
@@ -731,52 +833,261 @@
                         <div class="hp-kicker">Core Engineering &amp; AI</div>
                         <h2 class="hp-title hp-scramble">Flagship Services &amp; Growth Stack</h2>
                     </div>
-                    <p class="hp-sub">Our 4 flagship engineering services lead the top row — click any card to inquire directly.</p>
+                    <p class="hp-sub">Scroll or click any service step below to explore how Zhoop builds websites, apps, AI calling agents &amp; custom CRMs.</p>
                 </div>
 
-                <div class="hp-services-grid">
-                    <!-- TOP FLAGSHIP TIER (4 CORE SERVICES) -->
-                    <div class="hp-service-card hp-service-featured" data-service="Website Development" tabindex="0" role="button" aria-label="Inquire about Website Development">
-                        <div class="hp-service-top">
-                            <div class="hp-service-icon"><i class="fas fa-code"></i></div>
-                            <span class="hp-demand-badge">Core Pillar</span>
-                        </div>
-                        <h3 class="hp-service-title">Website Development</h3>
-                        <p class="hp-service-desc">High-speed commercial websites, landing pages, and custom CMS builds engineered to convert.</p>
-                        <span class="hp-service-action">Discuss <i class="fas fa-arrow-right"></i></span>
+                <!-- Sticky Split-Screen Scroll Story (Desktop) + Rich Cards (Mobile) -->
+                <div class="hp-scroll-story" id="servicesScrollStory">
+                    <!-- Left: Interactive Scroll Steps -->
+                    <div class="hp-story-steps">
+                        <article class="hp-story-card is-active" data-story-step="0" data-story-service="Website Development">
+                            <span class="hp-story-rail" aria-hidden="true"></span>
+                            <div class="hp-pillar-head" style="margin-bottom:10px;">
+                                <div class="hp-pillar-id-wrap">
+                                    <div class="hp-silver-icon"><i class="fas fa-code"></i></div>
+                                    <div>
+                                        <div class="hp-pillar-num">01 · Core Pillar</div>
+                                        <h3 class="hp-pillar-title">Website Development</h3>
+                                    </div>
+                                </div>
+                                <span class="hp-demand-badge">Fast &amp; Responsive</span>
+                            </div>
+                            <p class="hp-service-desc" style="margin-bottom:10px;">High-speed commercial websites, interactive landing pages, and custom dashboards built to convert desktop &amp; mobile traffic.</p>
+                            <ul class="hp-service-bullets" style="margin-bottom:12px;">
+                                <li><i class="fas fa-check"></i><span>Mobile-first responsive UI + 90+ PageSpeed optimization</span></li>
+                                <li><i class="fas fa-check"></i><span>Custom animations, lead capture &amp; WhatsApp/CRM webhooks</span></li>
+                                <li><i class="fas fa-check"></i><span>Technical SEO, schema markup &amp; full domain launch</span></li>
+                            </ul>
+                            <div class="hp-story-mobile-visual" style="margin-bottom:12px;">
+                                <div style="min-width:0;">
+                                    <div style="font-size:0.74rem;font-weight:700;color:#fff;">LunarSteps &amp; PropertyBuyKaro</div>
+                                    <div style="font-size:0.66rem;color:var(--muted);">94+ PageSpeed · Custom UI</div>
+                                </div>
+                                <img src="lunarsteps_mockup.png" alt="Website Development Preview" loading="lazy" decoding="async">
+                            </div>
+                            <div class="hp-pillar-footer">
+                                <span class="hp-pillar-tag">D2C · Real Estate · SaaS</span>
+                                <button type="button" class="hp-pillar-cta hp-service-card" data-service="Website Development" style="border:none;cursor:pointer;">
+                                    Inquire Now <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </article>
+
+                        <article class="hp-story-card" data-story-step="1" data-story-service="App Development">
+                            <span class="hp-story-rail" aria-hidden="true"></span>
+                            <div class="hp-pillar-head" style="margin-bottom:10px;">
+                                <div class="hp-pillar-id-wrap">
+                                    <div class="hp-silver-icon"><i class="fas fa-mobile-alt"></i></div>
+                                    <div>
+                                        <div class="hp-pillar-num">02 · Core Pillar</div>
+                                        <h3 class="hp-pillar-title">Mobile App Development</h3>
+                                    </div>
+                                </div>
+                                <span class="hp-demand-badge">Android &amp; iOS</span>
+                            </div>
+                            <p class="hp-service-desc" style="margin-bottom:10px;">Production-grade native &amp; cross-platform User + Partner apps with smooth UX, live tracking, and Play Store / App Store release.</p>
+                            <ul class="hp-service-bullets" style="margin-bottom:12px;">
+                                <li><i class="fas fa-check"></i><span>Dual User &amp; Partner / Vendor apps + Admin console</span></li>
+                                <li><i class="fas fa-check"></i><span>OTP login, payments, push notifications &amp; real-time sync</span></li>
+                                <li><i class="fas fa-check"></i><span>Complete Play Store &amp; App Store deployment support</span></li>
+                            </ul>
+                            <div class="hp-story-mobile-visual" style="margin-bottom:12px;">
+                                <div style="min-width:0;">
+                                    <div style="font-size:0.74rem;font-weight:700;color:#fff;">Kids Kite &amp; Games Kite Apps</div>
+                                    <div style="font-size:0.66rem;color:var(--muted);">Live on Google Play Store</div>
+                                </div>
+                                <img src="gameskite_app_mockup.png" alt="Mobile App Development Preview" loading="lazy" decoding="async">
+                            </div>
+                            <div class="hp-pillar-footer">
+                                <span class="hp-pillar-tag">Consumer · Hyperlocal · Arcade</span>
+                                <button type="button" class="hp-pillar-cta hp-service-card" data-service="App Development" style="border:none;cursor:pointer;">
+                                    Inquire Now <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </article>
+
+                        <article class="hp-story-card" data-story-step="2" data-story-service="Customized AI Calling Agent">
+                            <span class="hp-story-rail" aria-hidden="true"></span>
+                            <div class="hp-pillar-head" style="margin-bottom:10px;">
+                                <div class="hp-pillar-id-wrap">
+                                    <div class="hp-silver-icon"><i class="fas fa-headset"></i></div>
+                                    <div>
+                                        <div class="hp-pillar-num">03 · Flagship AI</div>
+                                        <h3 class="hp-pillar-title">AI Calling Agents</h3>
+                                    </div>
+                                </div>
+                                <span class="hp-demand-badge is-hot"><i class="fas fa-fire"></i> Most Demanded</span>
+                            </div>
+                            <p class="hp-service-desc" style="margin-bottom:10px;">Human-sounding 24/7 Hinglish, Hindi &amp; English AI voice agents for inbound support, outbound lead qualification, and bookings.</p>
+                            <ul class="hp-service-bullets" style="margin-bottom:12px;">
+                                <li><i class="fas fa-check"></i><span>Natural Hindi, Hinglish &amp; English conversational voice scripts</span></li>
+                                <li><i class="fas fa-check"></i><span>Instant outbound lead follow-up &amp; COD order confirmation</span></li>
+                                <li><i class="fas fa-check"></i><span>Automated appointment booking + live call recordings</span></li>
+                            </ul>
+                            <div class="hp-story-mobile-visual" style="margin-bottom:12px;">
+                                <div style="min-width:0;">
+                                    <div style="font-size:0.74rem;font-weight:700;color:#fff;">24/7 Voice AI Qualification</div>
+                                    <div style="font-size:0.66rem;color:var(--muted);">Hindi · Hinglish · English</div>
+                                </div>
+                                <div class="hp-silver-icon" style="width:46px;height:46px;border-radius:50%;"><i class="fas fa-headset"></i></div>
+                            </div>
+                            <div class="hp-pillar-footer">
+                                <span class="hp-pillar-tag">24/7 Voice Automation</span>
+                                <button type="button" class="hp-pillar-cta hp-service-card" data-service="Customized AI Calling Agent" style="border:none;cursor:pointer;">
+                                    Inquire Now <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </article>
+
+                        <article class="hp-story-card" data-story-step="3" data-story-service="Custom CRM with AI Calling Agent">
+                            <span class="hp-story-rail" aria-hidden="true"></span>
+                            <div class="hp-pillar-head" style="margin-bottom:10px;">
+                                <div class="hp-pillar-id-wrap">
+                                    <div class="hp-silver-icon"><i class="fas fa-diagram-project"></i></div>
+                                    <div>
+                                        <div class="hp-pillar-num">04 · Flagship System</div>
+                                        <h3 class="hp-pillar-title">Custom CRM + AI Voice</h3>
+                                    </div>
+                                </div>
+                                <span class="hp-demand-badge is-hot"><i class="fas fa-bolt"></i> Most Demanded</span>
+                            </div>
+                            <p class="hp-service-desc" style="margin-bottom:10px;">Bespoke CRM pipelines wired directly into your AI calling agents so every lead, transcript, score, and WhatsApp follow-up runs automatically.</p>
+                            <ul class="hp-service-bullets" style="margin-bottom:12px;">
+                                <li><i class="fas fa-check"></i><span>Sub-2-second call summary, intent score &amp; recording sync</span></li>
+                                <li><i class="fas fa-check"></i><span>Custom sales pipeline stages, role permissions &amp; reports</span></li>
+                                <li><i class="fas fa-check"></i><span>Automated WhatsApp &amp; calendar trigger when leads qualify</span></li>
+                            </ul>
+                            <div class="hp-story-mobile-visual" style="margin-bottom:12px;">
+                                <div style="min-width:0;">
+                                    <div style="font-size:0.74rem;font-weight:700;color:#fff;">Custom Zhoop CRM Sync</div>
+                                    <div style="font-size:0.66rem;color:var(--muted);">1,172+ Leads · &lt;2s Webhook</div>
+                                </div>
+                                <img src="CRM.webp" alt="Custom CRM Preview" loading="lazy" decoding="async">
+                            </div>
+                            <div class="hp-pillar-footer">
+                                <span class="hp-pillar-tag">Zero Missed Leads</span>
+                                <button type="button" class="hp-pillar-cta hp-service-card" data-service="Custom CRM with AI Calling Agent" style="border:none;cursor:pointer;">
+                                    Inquire Now <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </article>
                     </div>
 
-                    <div class="hp-service-card hp-service-featured" data-service="App Development" tabindex="0" role="button" aria-label="Inquire about App Development">
-                        <div class="hp-service-top">
-                            <div class="hp-service-icon" style="color:#a855f7;border-color:rgba(168,85,247,0.3);background:rgba(168,85,247,0.1);"><i class="fas fa-mobile-alt"></i></div>
-                            <span class="hp-demand-badge" style="color:#c084fc;border-color:rgba(168,85,247,0.35);background:rgba(168,85,247,0.12);">Core Pillar</span>
-                        </div>
-                        <h3 class="hp-service-title">App Development</h3>
-                        <p class="hp-service-desc">Native Android &amp; iOS User + Partner apps with smooth UI, real-time sync, and store launch.</p>
-                        <span class="hp-service-action">Discuss <i class="fas fa-arrow-right"></i></span>
-                    </div>
+                    <!-- Right: Sticky Liquid Silver Visual Stage (Desktop) -->
+                    <div class="hp-story-stage" aria-live="polite">
+                        <div class="hp-stage-frame">
+                            <div class="hp-stage-topbar">
+                                <div class="hp-board-dots">
+                                    <span style="background:#f8fafc;"></span>
+                                    <span style="background:#94a3b8;"></span>
+                                    <span style="background:#475569;"></span>
+                                </div>
+                                <span style="display:inline-flex;align-items:center;gap:6px;min-width:0;">
+                                    <img src="favicon-z.png" alt="" style="width:14px;height:14px;border-radius:3px;flex-shrink:0;">
+                                    <span class="hp-stage-path" id="storyStagePath">zhoop.in / 01 · website-development</span>
+                                </span>
+                            </div>
 
-                    <div class="hp-service-card hp-service-featured" data-service="Customized AI Calling Agent" tabindex="0" role="button" aria-label="Inquire about Customized AI Calling Agent">
-                        <div class="hp-service-top">
-                            <div class="hp-service-icon"><i class="fas fa-headset"></i></div>
-                            <span class="hp-demand-badge"><i class="fas fa-fire"></i> Most Demanded</span>
-                        </div>
-                        <h3 class="hp-service-title">AI Calling Agents</h3>
-                        <p class="hp-service-desc">Customized 24/7 Hindi/English voice agents for inbound support, lead qualification &amp; bookings.</p>
-                        <span class="hp-service-action">Discuss <i class="fas fa-arrow-right"></i></span>
-                    </div>
+                            <div class="hp-stage-dots" role="tablist" aria-label="Service preview steps">
+                                <button type="button" class="hp-stage-dot is-active" data-stage-dot="0" aria-label="Show Website Development preview"></button>
+                                <button type="button" class="hp-stage-dot" data-stage-dot="1" aria-label="Show Mobile App Development preview"></button>
+                                <button type="button" class="hp-stage-dot" data-stage-dot="2" aria-label="Show AI Calling Agents preview"></button>
+                                <button type="button" class="hp-stage-dot" data-stage-dot="3" aria-label="Show Custom CRM preview"></button>
+                            </div>
 
-                    <div class="hp-service-card hp-service-featured" data-service="Custom CRM with AI Calling Agent" tabindex="0" role="button" aria-label="Inquire about Custom CRM with AI Calling Agent">
-                        <div class="hp-service-top">
-                            <div class="hp-service-icon" style="color:#22c55e;border-color:rgba(34,197,94,0.3);background:rgba(34,197,94,0.1);"><i class="fas fa-diagram-project"></i></div>
-                            <span class="hp-demand-badge" style="color:#4ade80;border-color:rgba(34,197,94,0.35);background:rgba(34,197,94,0.12);"><i class="fas fa-bolt"></i> Most Demanded</span>
-                        </div>
-                        <h3 class="hp-service-title">Custom CRM + AI Voice</h3>
-                        <p class="hp-service-desc">Tailored CRM pipelines with auto AI call logs, lead scoring, recordings, and WhatsApp triggers.</p>
-                        <span class="hp-service-action">Discuss <i class="fas fa-arrow-right"></i></span>
-                    </div>
+                            <div class="hp-stage-viewport">
+                                <div class="hp-stage-panel is-active" data-stage-panel="0">
+                                    <div class="hp-stage-media">
+                                        <img src="lunarsteps_mockup.png" alt="Zhoop Website Engineering Showcase" loading="lazy" decoding="async">
+                                    </div>
+                                    <div>
+                                        <div style="font-family:'Space Grotesk',sans-serif;font-size:0.96rem;font-weight:700;color:#fff;margin-bottom:6px;">High-Converting Web &amp; SaaS Portals</div>
+                                        <div class="hp-stage-chips">
+                                            <span>94+ PageSpeed</span>
+                                            <span>Mobile-First UI</span>
+                                            <span>SEO + WhatsApp Sync</span>
+                                        </div>
+                                    </div>
+                                </div>
 
-                    <!-- COMPACT SUPPORTING GROWTH ROW -->
+                                <div class="hp-stage-panel" data-stage-panel="1">
+                                    <div class="hp-stage-media">
+                                        <img src="gameskite_app_mockup.png" alt="Games Kite Android App" loading="lazy" decoding="async" style="max-width:46%;">
+                                        <img src="kidskite_mockup.png" alt="Kids Kite Mobile App" loading="lazy" decoding="async" style="max-width:46%;">
+                                    </div>
+                                    <div>
+                                        <div style="font-family:'Space Grotesk',sans-serif;font-size:0.96rem;font-weight:700;color:#fff;margin-bottom:6px;">Native Android &amp; iOS User + Partner Apps</div>
+                                        <div class="hp-stage-chips">
+                                            <span>Google Play Live</span>
+                                            <span>Real-Time APIs</span>
+                                            <span>Admin Console</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="hp-stage-panel" data-stage-panel="2">
+                                    <div class="hp-stage-media">
+                                        <div class="hp-stage-voice-hero">
+                                            <div class="hp-stage-orb"><i class="fas fa-headset"></i></div>
+                                            <div class="hp-wave-bars" style="max-width:210px;width:100%;">
+                                                <span class="hp-wave-bar"></span><span class="hp-wave-bar"></span>
+                                                <span class="hp-wave-bar"></span><span class="hp-wave-bar"></span>
+                                                <span class="hp-wave-bar"></span><span class="hp-wave-bar"></span>
+                                                <span class="hp-wave-bar"></span><span class="hp-wave-bar"></span>
+                                                <span class="hp-wave-bar"></span><span class="hp-wave-bar"></span>
+                                            </div>
+                                            <div style="font-size:0.74rem;font-weight:600;color:#e2e8f0;">"Namaste! Main Zhoop AI Agent bol rahi hoon..."</div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div style="font-family:'Space Grotesk',sans-serif;font-size:0.96rem;font-weight:700;color:#fff;margin-bottom:6px;">24/7 Conversational AI Calling Agents</div>
+                                        <div class="hp-stage-chips">
+                                            <span>Hindi · Hinglish · English</span>
+                                            <span>Outbound + Inbound</span>
+                                            <span>Auto Call Recording</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="hp-stage-panel" data-stage-panel="3">
+                                    <div class="hp-stage-media">
+                                        <img src="CRM.webp" alt="Custom Zhoop AI CRM Dashboard" loading="lazy" decoding="async">
+                                    </div>
+                                    <div>
+                                        <div style="font-family:'Space Grotesk',sans-serif;font-size:0.96rem;font-weight:700;color:#fff;margin-bottom:6px;">Custom CRM Connected to AI Voice</div>
+                                        <div class="hp-stage-chips">
+                                            <span>1,172+ Leads Synced</span>
+                                            <span>&lt;2s Webhook Sync</span>
+                                            <span>WhatsApp Auto Follow-up</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="hp-stage-footer">
+                                <div class="hp-stage-nav">
+                                    <button type="button" class="hp-stage-nav-btn" id="storyPrevBtn" aria-label="Previous service">
+                                        <i class="fas fa-chevron-up"></i>
+                                    </button>
+                                    <button type="button" class="hp-stage-nav-btn" id="storyNextBtn" aria-label="Next service">
+                                        <i class="fas fa-chevron-down"></i>
+                                    </button>
+                                </div>
+                                <button type="button" class="hp-pillar-cta" id="storyStageCta" style="border:none;cursor:pointer;">
+                                    <span>Start Website Development</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hp-growth-subhead">
+                    <span>Supporting Growth &amp; Performance Stack</span>
+                </div>
+
+                <!-- Compact 4-Col Desktop / 2x2 Mobile Supporting Growth Grid -->
+                <div class="hp-services-growth">
                     <div class="hp-service-card" data-service="E-Commerce Platform" tabindex="0" role="button" aria-label="Inquire about E-Commerce">
                         <div class="hp-service-icon"><i class="fas fa-shopping-cart"></i></div>
                         <h3 class="hp-service-title">E-Commerce</h3>
@@ -989,6 +1300,16 @@
             </div>
         </section>
 
+        <!-- ── 3D WAVY LIQUID SILVER DIVIDER ── -->
+        <div class="hp-wave-divider" aria-hidden="true">
+            <svg viewBox="0 0 2400 60" preserveAspectRatio="none" class="hp-wave-layer-1">
+                <path d="M0,32 C300,56 600,4 900,32 C1050,44 1125,38 1200,32 C1500,56 1800,4 2100,32 C2250,44 2325,38 2400,32 L2400,60 L0,60 Z" fill="#cbd5e1"/>
+            </svg>
+            <svg viewBox="0 0 2400 60" preserveAspectRatio="none" class="hp-wave-layer-2">
+                <path d="M0,38 C280,10 560,56 880,32 C1040,20 1120,28 1200,38 C1480,10 1760,56 2080,32 C2240,20 2320,28 2400,38 L2400,60 L0,60 Z" fill="#94a3b8"/>
+            </svg>
+        </div>
+
         <!-- ── COMPACT 2-COLUMN CONTACT ── -->
         <section id="contact" class="hp-section hp-section-alt">
             <div class="hp-container hp-contact-grid">
@@ -1070,6 +1391,7 @@
     <footer>
         <img src="logo__2_-removebg-preview.webp" alt="Zhoop" style="height:30px;opacity:0.85;">
         <div class="footer-links">
+            <a href="#our-product">CRMKaro</a>
             <a href="#work">Work</a>
             <a href="#services">Services</a>
             <a href="seo-results.html">SEO Results</a>

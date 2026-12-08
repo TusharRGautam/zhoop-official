@@ -10,7 +10,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="icon" type="image/webp" href="../logo__2_-removebg-preview.webp">
+    <link rel="icon" type="image/svg+xml" href="../favicon-z.svg">
+    <link rel="icon" type="image/png" sizes="256x256" href="../favicon-z.png">
+    <link rel="apple-touch-icon" href="../favicon-z.png">
     <link rel="stylesheet" href="admin.css">
 </head>
 <body>
@@ -85,9 +87,6 @@
                     <button type="button" class="nav-tab-btn" data-view="clients">
                         <i class="fas fa-users"></i> <span>Clients &amp; Retainers</span>
                     </button>
-                    <button type="button" class="nav-tab-btn" data-view="expenses">
-                        <i class="fas fa-wallet"></i> <span>Expenses &amp; P&amp;L</span>
-                    </button>
                     <button type="button" class="nav-tab-btn" data-view="settings">
                         <i class="fas fa-sliders"></i> <span>Settings &amp; Backup</span>
                     </button>
@@ -106,31 +105,12 @@
             <!-- Main Content -->
             <main class="admin-main">
 
-                <!-- ── WORKSPACE TOP COMMAND BAR ── -->
-                <div class="admin-topbar">
-                    <div class="topbar-left">
-                        <div class="topbar-greeting" id="topbarGreeting">Welcome back, Tushar</div>
-                        <div class="topbar-date" id="topbarDate">-</div>
-                    </div>
-                    <div class="topbar-right">
-                        <div class="global-search-box">
-                            <i class="fas fa-search"></i>
-                            <input type="search" id="globalSearchInput" class="field-input" placeholder="Quick search (Ctrl+K)..." aria-label="Global admin search">
-                            <div id="globalSearchResults" class="global-search-results hidden"></div>
-                        </div>
-                        <button type="button" id="alertBellBtn" class="alert-pill-btn all-clear" aria-expanded="false">
-                            <i class="fas fa-bell"></i> <span id="alertBellText">0 Alerts</span>
-                        </button>
-                        <div id="alertPopover" class="alert-popover hidden"></div>
-                    </div>
-                </div>
-
                 <!-- ── VIEW 1: DASHBOARD ── -->
                 <section id="view-dashboard" class="admin-view">
                     <div class="view-header">
                         <div>
                             <h1 class="view-title">Operations Dashboard</h1>
-                            <p class="view-sub">Live overview of active projects, delivery countdowns, collections, and net profit.</p>
+                            <p class="view-sub">Live overview of active projects, delivery countdowns, and invoice collections.</p>
                         </div>
                         <div style="display:flex; gap:8px; flex-wrap:wrap;">
                             <button type="button" class="btn btn-secondary btn-sm" id="dashAddProjectBtn">
@@ -154,31 +134,14 @@
                             <div class="kpi-sub" id="kpiOverdueSub">0 overdue</div>
                         </div>
                         <div class="kpi-card">
-                            <div class="kpi-label">Collected / Net Profit</div>
+                            <div class="kpi-label">Collected Revenue</div>
                             <div class="kpi-val" id="kpiCollected" style="color:var(--green);">₹0</div>
-                            <div class="kpi-sub" id="kpiPaidCountSub">0 paid · Net ₹0</div>
+                            <div class="kpi-sub" id="kpiPaidCountSub">0 paid invoices</div>
                         </div>
                         <div class="kpi-card">
                             <div class="kpi-label">Pending Receivables</div>
                             <div class="kpi-val" id="kpiPending" style="color:var(--cyan);">₹0</div>
                             <div class="kpi-sub" id="kpiUnpaidCountSub">0 pending invoices</div>
-                        </div>
-                    </div>
-
-                    <div class="dash-analytics-grid">
-                        <div class="panel-card">
-                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-                                <h2 style="font-family:var(--font-head); font-size:0.96rem;">Financial Snapshot &amp; MRR</h2>
-                                <button type="button" class="btn btn-secondary btn-sm" data-goto-view="expenses">Expenses &amp; P&amp;L</button>
-                            </div>
-                            <div id="dashCashflowBars"></div>
-                        </div>
-                        <div class="panel-card">
-                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-                                <h2 style="font-family:var(--font-head); font-size:0.96rem;">Active Pipeline by Service</h2>
-                                <span class="badge badge-cyan" id="dashPipelineTotalBadge">₹0 Pipeline</span>
-                            </div>
-                            <div id="dashServiceBars"></div>
                         </div>
                     </div>
 
@@ -208,15 +171,9 @@
                             <h1 class="view-title">Projects &amp; Delivery Timelines</h1>
                             <p class="view-sub">Mark running projects, set target days to finish, and track live countdowns &amp; milestones.</p>
                         </div>
-                        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-                            <div class="view-switch-group" role="group" aria-label="Project view mode">
-                                <button type="button" class="view-switch-btn active" data-prj-mode="cards"><i class="fas fa-grip"></i> Cards</button>
-                                <button type="button" class="view-switch-btn" data-prj-mode="timeline"><i class="fas fa-bars-staggered"></i> Timeline</button>
-                            </div>
-                            <button type="button" class="btn btn-primary" id="btnOpenNewProject">
-                                <i class="fas fa-plus"></i> Add Running Project
-                            </button>
-                        </div>
+                        <button type="button" class="btn btn-primary" id="btnOpenNewProject">
+                            <i class="fas fa-plus"></i> Add Running Project
+                        </button>
                     </div>
 
                     <div class="toolbar-row">
@@ -230,7 +187,6 @@
                     </div>
 
                     <div id="projectsGrid" class="projects-grid"></div>
-                    <div id="projectsTimelineBoard" class="gantt-board hidden"></div>
                 </section>
 
                 <!-- ── VIEW 3: INVOICES & QUOTES BUILDER ── -->
@@ -371,20 +327,9 @@
                                 </div>
                             </div>
 
-                            <div class="form-grid-2">
-                                <div>
-                                    <label for="invAccentTheme" class="field-label">Invoice Color Theme</label>
-                                    <select id="invAccentTheme" class="field-select">
-                                        <option value="navy">Obsidian Navy</option>
-                                        <option value="indigo">Royal Indigo</option>
-                                        <option value="emerald">Emerald Pro</option>
-                                        <option value="slate">Slate Minimal</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label for="invNotes" class="field-label">Payment Terms / UPI / Notes</label>
-                                    <textarea id="invNotes" class="field-textarea" rows="2"></textarea>
-                                </div>
+                            <div>
+                                <label for="invNotes" class="field-label">Payment Terms / UPI / Notes</label>
+                                <textarea id="invNotes" class="field-textarea" rows="2"></textarea>
                             </div>
                         </div>
 
@@ -464,9 +409,6 @@
                                         <div class="inv-grand-row">
                                             <span>Balance Due</span><span id="pvBalanceDue">₹0</span>
                                         </div>
-                                        <div class="inv-words-box">
-                                            <strong>In Words:</strong> <span id="pvAmountWords">Rupees Zero Only</span>
-                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -533,65 +475,6 @@
                         <div class="panel-card">
                             <h2 style="font-family:var(--font-head); font-size:1rem; margin-bottom:12px;">Monthly Retainers</h2>
                             <div id="retainersList" style="display:flex; flex-direction:column; gap:10px;"></div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- ── VIEW 4.5: EXPENSES & P&L ── -->
-                <section id="view-expenses" class="admin-view hidden">
-                    <div class="view-header">
-                        <div>
-                            <h1 class="view-title">Expenses &amp; Net Profit (P&amp;L)</h1>
-                            <p class="view-sub">Track AI Voice API minutes, server hosting, contractor payouts, and ad spend.</p>
-                        </div>
-                        <button type="button" class="btn btn-primary" id="btnAddExpenseModal">
-                            <i class="fas fa-plus"></i> Log Expense
-                        </button>
-                    </div>
-
-                    <div class="kpi-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
-                        <div class="kpi-card">
-                            <div class="kpi-label">Total Collected</div>
-                            <div class="kpi-val" id="plCollected" style="color:var(--green);">₹0</div>
-                            <div class="kpi-sub">Paid &amp; partial invoices</div>
-                        </div>
-                        <div class="kpi-card">
-                            <div class="kpi-label">Total Expenses</div>
-                            <div class="kpi-val" id="plExpenses" style="color:var(--red);">₹0</div>
-                            <div class="kpi-sub" id="plExpenseCountSub">0 logged items</div>
-                        </div>
-                        <div class="kpi-card">
-                            <div class="kpi-label">Net Agency Profit</div>
-                            <div class="kpi-val" id="plNetProfit" style="color:var(--cyan);">₹0</div>
-                            <div class="kpi-sub" id="plMarginSub">0% margin</div>
-                        </div>
-                    </div>
-
-                    <div class="panel-card">
-                        <div class="toolbar-row">
-                            <h2 style="font-family:var(--font-head); font-size:1rem;">Expense Ledger</h2>
-                            <select id="expCategoryFilter" class="field-select" style="width:auto; padding:6px 10px; font-size:0.75rem;">
-                                <option value="all">All Categories</option>
-                                <option value="AI & APIs">AI &amp; Voice APIs</option>
-                                <option value="Servers & Domains">Servers &amp; Domains</option>
-                                <option value="Freelancer / Team">Freelancer / Team</option>
-                                <option value="Tools & Ads">Tools &amp; Ads</option>
-                                <option value="Operations">Operations / Other</option>
-                            </select>
-                        </div>
-                        <div class="data-table-wrap">
-                            <table class="data-table">
-                                <thead>
-                                    <tr>
-                                        <th>Date</th>
-                                        <th>Title</th>
-                                        <th>Category</th>
-                                        <th>Amount</th>
-                                        <th>Action</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="expensesTableBody"></tbody>
-                            </table>
                         </div>
                     </div>
                 </section>
@@ -754,13 +637,9 @@
                         <input type="text" id="prjPhone" class="field-input" placeholder="+91 ...">
                     </div>
                 </div>
-                <div style="margin-bottom:10px;">
+                <div style="margin-bottom:14px;">
                     <label for="prjMilestonesInput" class="field-label">Milestones (comma separated)</label>
                     <input type="text" id="prjMilestonesInput" class="field-input" value="UI & Architecture, Core Build, AI / API Testing, Live Deployment">
-                </div>
-                <div style="margin-bottom:14px;">
-                    <label for="prjNotes" class="field-label">Project Notes / Staging Link (Optional)</label>
-                    <input type="text" id="prjNotes" class="field-input" placeholder="e.g. Staging URL, AI script notes, pending client assets">
                 </div>
                 <div style="display:flex; justify-content:flex-end; gap:8px;">
                     <button type="button" class="btn btn-secondary btn-sm" data-close-modal="projectModal">Cancel</button>
@@ -839,47 +718,6 @@
                 <div style="display:flex; justify-content:flex-end; gap:8px;">
                     <button type="button" class="btn btn-secondary btn-sm" data-close-modal="retainerModal">Cancel</button>
                     <button type="submit" class="btn btn-primary btn-sm">Save Retainer</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <div id="expenseModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="expenseModalTitle">
-        <div class="modal-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-                <h2 id="expenseModalTitle" style="font-family:var(--font-head); font-size:1.15rem;">Log Business Expense</h2>
-                <button type="button" class="btn btn-secondary btn-sm" data-close-modal="expenseModal"><i class="fas fa-xmark"></i></button>
-            </div>
-            <form id="expenseForm">
-                <div class="form-grid-2">
-                    <div>
-                        <label for="expTitle" class="field-label">Expense Title *</label>
-                        <input type="text" id="expTitle" class="field-input" required placeholder="e.g. Vapi / ElevenLabs Voice Credits">
-                    </div>
-                    <div>
-                        <label for="expCategory" class="field-label">Category</label>
-                        <select id="expCategory" class="field-select">
-                            <option value="AI & APIs">AI &amp; Voice APIs</option>
-                            <option value="Servers & Domains">Servers &amp; Domains</option>
-                            <option value="Freelancer / Team">Freelancer / Team</option>
-                            <option value="Tools & Ads">Tools &amp; Ads</option>
-                            <option value="Operations">Operations / Other</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="form-grid-2">
-                    <div>
-                        <label for="expAmount" class="field-label">Amount (₹) *</label>
-                        <input type="number" id="expAmount" class="field-input" required min="1" value="2500">
-                    </div>
-                    <div>
-                        <label for="expDate" class="field-label">Date</label>
-                        <input type="date" id="expDate" class="field-input" required>
-                    </div>
-                </div>
-                <div style="display:flex; justify-content:flex-end; gap:8px;">
-                    <button type="button" class="btn btn-secondary btn-sm" data-close-modal="expenseModal">Cancel</button>
-                    <button type="submit" class="btn btn-primary btn-sm">Save Expense</button>
                 </div>
             </form>
         </div>

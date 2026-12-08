@@ -34,6 +34,21 @@
   
   <!-- Blog Posts -->
   <url>
+    <loc>https://zhoop.in/blog-ai-calling-agent.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zhoop.in/blog-custom-crm-ai.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zhoop.in/blog-app-development.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://zhoop.in/blog-content-creation.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
